@@ -36,10 +36,10 @@ export default function AboutSection() {
     }, []);
 
     return (
-        <section id="about" ref={sectionRef} className="py-24 px-6 md:px-10 bg-background relative overflow-hidden isolate section-wash">
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-primary/4 blur-[120px] pointer-events-none" />
+        <section id="about" ref={sectionRef} className="py-16 sm:py-20 md:py-24 px-5 sm:px-6 md:px-10 bg-background relative overflow-hidden isolate section-wash">
+            <div className="hidden md:block absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-primary/4 blur-[120px] pointer-events-none" />
             <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
                     <div className="animate-on-scroll relative">
                         <CodeScene />
                     </div>
@@ -47,11 +47,11 @@ export default function AboutSection() {
                     <div className="flex flex-col gap-8">
                         <div className="animate-on-scroll delay-100">
                             <span className="inline-block text-xs uppercase tracking-widest text-primary font-semibold mb-4">01 / Sobre mim</span>
-                            <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mb-6">
+                            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight mb-6">
                                 Código limpo,<br />
                                 <span className="italic text-muted-foreground font-light">projetos que resolvem</span>
                             </h2>
-                            <p className="text-base text-muted-foreground leading-relaxed mb-4">
+                            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed mb-4">
                                 Sou Anderson Brandão, desenvolvedor Front-End baseado em Guanambi, Bahia. Atuo como freelancer desde 2023, com as tecnologias HTML, CSS e JavaScript, desenvolvendo landingpages, sistemas web e sites responsivos que facilitam o dia a dia de quem usa.
                             </p>
                             <p className="text-base text-muted-foreground leading-relaxed">
@@ -63,11 +63,11 @@ export default function AboutSection() {
                             {stats?.map((stat) =>
                                 <div
                                     key={stat?.label}
-                                    className="p-5 rounded-xl border border-white/8 bg-white/2 hover:border-white/16 transition-colors group"
+                                    className="p-4 sm:p-5 rounded-xl border border-white/8 bg-white/2 hover:border-white/16 transition-colors group"
                                     style={{ background: 'rgba(255,255,255,0.02)' }}>
 
                                     <p
-                                        className="font-display text-4xl font-bold mb-1 transition-colors"
+                                        className="font-display text-3xl sm:text-4xl font-bold mb-1 transition-colors"
                                         style={{ color: stat?.color }}>
 
                                         {stat?.value}
@@ -77,10 +77,10 @@ export default function AboutSection() {
                             )}
                         </div>
 
-                        <div className="animate-on-scroll delay-300 flex items-center gap-4">
+                        <div className="animate-on-scroll delay-300 flex flex-wrap items-center gap-3 sm:gap-4">
                             <a
                                 href="#contact"
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-[#020817] text-sm font-semibold hover:bg-primary/90 transition-all duration-300 glow-cyan">
+                                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-primary text-[#020817] text-sm font-semibold hover:bg-primary/90 transition-all duration-300 glow-cyan">
 
                                 Falar comigo
                             </a>
@@ -88,7 +88,7 @@ export default function AboutSection() {
                                 href="https://github.com/Andersonbrand"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-sm font-medium text-foreground hover:border-white/30 hover:bg-white/5 transition-all duration-300">
+                                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-sm font-medium text-foreground hover:border-white/30 hover:bg-white/5 transition-all duration-300">
 
                                 Ver GitHub
                             </a>
@@ -96,11 +96,11 @@ export default function AboutSection() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-20">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-14 md:mt-20">
                     {features.map((f, i) =>
                         <div
                             key={f.title}
-                            className="animate-on-scroll num-card p-6 rounded-2xl border border-white/8"
+                            className="animate-on-scroll num-card p-5 sm:p-6 rounded-2xl border border-white/8"
                             style={{ background: 'rgba(255,255,255,0.02)', transitionDelay: `${i * 60}ms` }}>
                             <span className="num-card-num font-mono text-xs text-muted-foreground transition-colors">0{i + 1}</span>
                             <h3 className="font-display text-lg font-semibold text-foreground mt-3 mb-1">{f.title}</h3>

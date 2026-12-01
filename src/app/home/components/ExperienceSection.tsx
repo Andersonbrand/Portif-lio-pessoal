@@ -46,12 +46,12 @@ const roles = [
 export default function ExperienceSection() {
     const ref = useReveal<HTMLElement>();
     return (
-        <section id="experience" ref={ref} className="py-24 px-6 md:px-10 section-deep border-y border-white/5 relative overflow-hidden">
+        <section id="experience" ref={ref} className="py-16 sm:py-20 md:py-24 px-5 sm:px-6 md:px-10 section-deep border-y border-white/5 relative overflow-hidden">
             <div className="absolute inset-0 dot-grid opacity-40 pointer-events-none" />
             <div className="max-w-5xl mx-auto relative">
-                <div className="animate-on-scroll mb-16">
+                <div className="animate-on-scroll mb-12 md:mb-16">
                     <span className="inline-block text-xs uppercase tracking-widest text-primary font-semibold mb-3">02 / Experiência</span>
-                    <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                    <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
                         Onde já <span className="italic text-muted-foreground font-light">construí</span>
                     </h2>
                 </div>
@@ -59,13 +59,13 @@ export default function ExperienceSection() {
                 <ol className="relative">
                     <span className="timeline-line absolute left-[15px] md:left-[19px] top-2 bottom-0 w-px" aria-hidden="true" />
                     {roles.map((r, i) => (
-                        <li key={r.title + r.company} className="animate-on-scroll relative pl-12 md:pl-16 pb-14 last:pb-0" style={{ transitionDelay: `${i * 90}ms` }}>
+                        <li key={r.title + r.company} className="animate-on-scroll relative pl-10 sm:pl-12 md:pl-16 pb-10 md:pb-14 last:pb-0" style={{ transitionDelay: `${i * 90}ms` }}>
                             <span className="timeline-dot absolute left-[10px] md:left-[14px] top-2 w-[11px] h-[11px] rounded-full bg-primary" aria-hidden="true" />
                             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-2">
                                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">0{i + 1} · {r.period}</span>
                                 <span className="text-xs text-muted-foreground">{r.meta}</span>
                             </div>
-                            <h3 className="font-display text-2xl font-semibold text-foreground">
+                            <h3 className="font-display text-xl sm:text-2xl font-semibold text-foreground">
                                 {r.title} <span className="text-muted-foreground font-light italic">· {r.company}</span>
                             </h3>
                             <p className="text-sm text-muted-foreground leading-relaxed mt-2 max-w-2xl">{r.summary}</p>

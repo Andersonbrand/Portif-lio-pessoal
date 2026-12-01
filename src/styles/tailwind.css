@@ -35,7 +35,9 @@ html:not(.dark) {
 }
 
 html {
-    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 4.5rem; /* âncoras não ficam escondidas atrás do header fixo */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -43,6 +45,9 @@ html {
         scroll-behavior: smooth;
     }
 }
+
+a, button { -webkit-tap-highlight-color: rgba(6, 182, 212, 0.15); }
+img { max-width: 100%; }
 
 body {
     font-family: 'DM Sans', sans-serif;
@@ -385,13 +390,14 @@ body {
     position: fixed; inset: 0; z-index: 200;
     background: #020817;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 28px 32px;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     transition: opacity .7s ease, visibility .7s ease;
     animation: loaderFailsafe .6s ease 4.5s forwards;
 }
 .page-loader[data-done='true'] { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes loaderFailsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-.page-loader-ring { position: relative; width: 148px; height: 148px; }
+.page-loader-ring { position: relative; width: 120px; height: 120px; }
+@media (min-width: 480px) { .page-loader-ring { width: 148px; height: 148px; } }
 .page-loader-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
 .page-loader-track { stroke: rgba(255,255,255,.08); stroke-width: 1.5; }
 .page-loader-arc { stroke: #06B6D4; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset .12s linear; }
@@ -422,6 +428,19 @@ body {
 .num-card { position: relative; transition: border-color .3s, transform .3s, background .3s; }
 .num-card:hover { border-color: rgba(6,182,212,.35); transform: translateY(-4px); background: rgba(255,255,255,.04); }
 .num-card:hover .num-card-num { color: #06B6D4; }
+
+/* Telas de toque: sem "hover preso" depois do toque */
+@media (hover: none) {
+    .num-card:hover { transform: none; background: inherit; border-color: inherit; }
+    .hero-chip:hover, .hero-btn:hover { transform: none; }
+    .card-shimmer:hover::before { transform: translateX(-100%); }
+}
+
+/* Telas pequenas: animações decorativas mais leves */
+@media (max-width: 639px) {
+    .marquee-group { animation-duration: 28s; }
+    .code-rain { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .marquee-group { animation: none; }

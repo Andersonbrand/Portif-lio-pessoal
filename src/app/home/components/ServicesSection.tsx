@@ -23,23 +23,23 @@ const steps = [
 export default function ServicesSection() {
     const ref = useReveal<HTMLElement>();
     return (
-        <section id="services" ref={ref} className="py-24 px-6 md:px-10 bg-background relative overflow-hidden isolate section-wash">
-            <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
+        <section id="services" ref={ref} className="py-16 sm:py-20 md:py-24 px-5 sm:px-6 md:px-10 bg-background relative overflow-hidden isolate section-wash">
+            <div className="hidden md:block absolute top-1/3 -left-40 w-[500px] h-[500px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
             <div className="max-w-7xl mx-auto relative">
                 <div className="animate-on-scroll mb-14">
                     <span className="inline-block text-xs uppercase tracking-widest text-primary font-semibold mb-3">05 / Soluções</span>
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                        <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
                             Tecnologia para levar<br />
                             <span className="italic text-muted-foreground font-light">seu negócio mais longe.</span>
                         </h2>
-                        <a href="#projects" className="text-sm text-muted-foreground hover:text-primary transition-colors">Explorar projetos →</a>
+                        <a href="#projects" className="inline-flex items-center min-h-[44px] text-sm text-muted-foreground hover:text-primary transition-colors">Explorar projetos →</a>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-24">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16 md:mb-24">
                     {services.map((s, i) => (
-                        <article key={s.title} className="animate-on-scroll num-card p-7 rounded-2xl border border-white/8" style={{ background: 'rgba(255,255,255,0.02)', transitionDelay: `${i * 70}ms` }}>
+                        <article key={s.title} className="animate-on-scroll num-card p-5 sm:p-7 rounded-2xl border border-white/8" style={{ background: 'rgba(255,255,255,0.02)', transitionDelay: `${i * 70}ms` }}>
                             <span className="num-card-num font-mono text-xs text-muted-foreground transition-colors">0{i + 1}</span>
                             <h3 className="font-display text-xl font-semibold text-foreground mt-4 mb-2">{s.title}</h3>
                             <p className="text-sm text-muted-foreground leading-relaxed">{s.text}</p>
@@ -49,10 +49,10 @@ export default function ServicesSection() {
 
                 <div className="animate-on-scroll">
                     <span className="inline-block text-xs uppercase tracking-widest text-accent font-semibold mb-3">Como eu trabalho</span>
-                    <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-10">
+                    <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-8 md:mb-10">
                         Do primeiro contato <span className="italic text-muted-foreground font-light">à publicação</span>
                     </h3>
-                    <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                         {steps.map((s, i) => (
                             <li key={s.title} className="relative p-5 rounded-xl border border-white/8" style={{ background: 'rgba(255,255,255,0.02)' }}>
                                 <span className="font-display text-4xl font-light text-primary/70">{i + 1}</span>

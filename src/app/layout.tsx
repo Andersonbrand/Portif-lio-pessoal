@@ -6,6 +6,8 @@ import { ThemeProvider } from '@/context/ThemeContext';
 export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
+    viewportFit: 'cover',
+    themeColor: '#020817',
 };
 
 export const metadata: Metadata = {

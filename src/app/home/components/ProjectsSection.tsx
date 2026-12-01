@@ -165,17 +165,17 @@ export default function ProjectsSection() {
     }, []);
 
     return (
-        <section id="projects" ref={sectionRef} className="py-24 px-6 md:px-10 bg-background relative overflow-hidden isolate section-wash section-wash-alt">
-            <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
+        <section id="projects" ref={sectionRef} className="py-16 sm:py-20 md:py-24 px-5 sm:px-6 md:px-10 bg-background relative overflow-hidden isolate section-wash section-wash-alt">
+            <div className="hidden md:block absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
+            <div className="hidden md:block absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-4 md:gap-6">
                     <div className="animate-on-scroll">
                         <span className="inline-block text-xs uppercase tracking-widest text-primary font-semibold mb-3">
                             03 / Projetos
                         </span>
-                        <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
                             Trabalhos <span className="italic text-muted-foreground font-light">recentes</span>
                         </h2>
                     </div>
@@ -183,7 +183,7 @@ export default function ProjectsSection() {
                         href="https://github.com/Andersonbrand"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="animate-on-scroll delay-200 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                        className="animate-on-scroll delay-200 inline-flex items-center gap-2 min-h-[44px] text-sm text-muted-foreground hover:text-foreground transition-colors group">
 
                         Ver todos no GitHub
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -222,7 +222,7 @@ function ProjectCard({ project, index, onOpenScreens }: { project: Project; inde
             <BrowserChrome domain={project.domain} locked={project.locked || project.private} />
             <ThumbPreview image={project.image} locked={project.locked} title={project.title} />
 
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
                 <div className="flex items-center gap-2 mb-2">
                     <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
                         {project.title}
@@ -237,7 +237,7 @@ function ProjectCard({ project, index, onOpenScreens }: { project: Project; inde
                     {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-5">
+                <div className="flex flex-wrap gap-2 mb-3">
                     {project.tags.map((tag) =>
                         <span key={tag} className="tech-tag px-2.5 py-1 rounded-md text-xs font-medium border border-white/8 text-muted-foreground bg-white/3">
                             {tag}
@@ -248,7 +248,7 @@ function ProjectCard({ project, index, onOpenScreens }: { project: Project; inde
                 {project.screens &&
                     <button
                         onClick={onOpenScreens}
-                        className={`inline-flex items-center gap-1.5 text-xs font-semibold mb-3 mr-4 ${project.locked ? 'text-accent hover:text-accent/80' : 'text-primary hover:text-primary/80'} transition-colors`}>
+                        className={`inline-flex items-center gap-1.5 text-xs font-semibold min-h-[44px] mr-4 ${project.locked ? 'text-accent hover:text-accent/80' : 'text-primary hover:text-primary/80'} transition-colors`}>
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4-4a3 3 0 014 0l4 4m-2-2l1-1a3 3 0 014 0l2 2M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z" />
                         </svg>
@@ -256,7 +256,7 @@ function ProjectCard({ project, index, onOpenScreens }: { project: Project; inde
                     </button>
                 }
                 {(project.locked || project.private) ?
-                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <p className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-muted-foreground">
                         <LockIcon /> Acesso sob demonstração
                     </p>
                     :
@@ -264,7 +264,7 @@ function ProjectCard({ project, index, onOpenScreens }: { project: Project; inde
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors">
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold min-h-[44px] text-primary hover:text-primary/80 transition-colors">
 
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -307,12 +307,12 @@ function ThumbPreview({ image, locked, title }: { image?: string; locked?: boole
     }
 
     return (
-        <div className="relative h-48 bg-[#0a1020] overflow-hidden">
+        <div className="relative h-44 sm:h-48 bg-[#0a1020] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 src={image}
                 alt={title}
-                loading="lazy"
+                loading="lazy" decoding="async"
                 className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
 
             {/* Blue duotone blend so the screenshot sits inside the dark theme */}

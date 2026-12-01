@@ -115,11 +115,11 @@ export default function ContactSection() {
     };
 
     return (
-        <section id="contact" ref={sectionRef} className="py-28 px-6 md:px-10 relative overflow-hidden section-deep">
+        <section id="contact" ref={sectionRef} className="py-20 sm:py-24 md:py-28 px-5 sm:px-6 md:px-10 relative overflow-hidden section-deep">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(6,182,212,0.06)_0%,_transparent_70%)] pointer-events-none" />
             <DotGrid className="absolute inset-0 w-full h-full pointer-events-none" />
-            <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-primary/8 blur-[80px] animate-float pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-accent/8 blur-[80px] animate-float pointer-events-none" style={{ animationDelay: '2s' }} />
+            <div className="hidden md:block absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-primary/8 blur-[80px] animate-float pointer-events-none" />
+            <div className="hidden md:block absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-accent/8 blur-[80px] animate-float pointer-events-none" style={{ animationDelay: '2s' }} />
             <div className="max-w-4xl mx-auto text-center relative z-10">
                 <p className="animate-on-scroll text-xs uppercase tracking-widest text-primary font-semibold mb-4">06 / Vamos conversar</p>
                 <div className="animate-on-scroll inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8">
@@ -130,17 +130,17 @@ export default function ContactSection() {
                     <span className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium">Disponível agora</span>
                 </div>
 
-                <h2 className="animate-on-scroll delay-100 font-display text-5xl md:text-7xl font-bold text-foreground leading-[0.92] tracking-tight mb-6">
+                <h2 className="animate-on-scroll delay-100 font-display text-[2.4rem] min-[380px]:text-5xl md:text-7xl font-bold text-foreground leading-[1] md:leading-[0.92] tracking-tight mb-6">
                     Vamos construir<br />
                     <span className="italic gradient-text font-light">algo juntos?</span>
                 </h2>
 
-                <p className="animate-on-scroll delay-200 text-lg text-muted-foreground font-light leading-relaxed mb-14 max-w-xl mx-auto">
+                <p className="animate-on-scroll delay-200 text-base sm:text-lg text-muted-foreground font-light leading-relaxed mb-10 md:mb-14 max-w-xl mx-auto">
                     Estou aberto a projetos freelance e colaborações. Me manda uma mensagem — respondo em até 24h.
                 </p>
 
-                <div className="animate-on-scroll delay-250 mb-12 text-left">
-                    <form onSubmit={handleSubmit} className="bg-white/2 border border-white/8 rounded-2xl p-6 md:p-8 space-y-5" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                <div className="animate-on-scroll delay-250 mb-8 md:mb-12 text-left">
+                    <form onSubmit={handleSubmit} className="bg-white/2 border border-white/8 rounded-2xl p-4 min-[400px]:p-6 md:p-8 space-y-5" style={{ background: 'rgba(255,255,255,0.02)' }}>
                         <h3 className="text-lg font-semibold text-foreground mb-2">Envie uma mensagem</h3>
                         <div className="flex flex-col gap-1.5">
                             <label htmlFor="projectType" className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Tipo de projeto</label>
@@ -153,11 +153,12 @@ export default function ContactSection() {
                                     id="name"
                                     name="name"
                                     type="text"
+                                    autoComplete="name"
                                     required
                                     value={form.name}
                                     onChange={handleChange}
                                     placeholder="Seu nome"
-                                    className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border-0 text-foreground placeholder-muted-foreground/50 text-sm focus:outline-none focus:bg-white/10 focus:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)] transition-all duration-200"
+                                    className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border-0 text-foreground placeholder-muted-foreground/50 text-base sm:text-sm focus:outline-none focus:bg-white/10 focus:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)] transition-all duration-200"
                                 />
                             </div>
                             <div className="flex flex-col gap-1.5">
@@ -166,11 +167,13 @@ export default function ContactSection() {
                                     id="email"
                                     name="email"
                                     type="email"
+                                    autoComplete="email"
+                                    inputMode="email"
                                     required
                                     value={form.email}
                                     onChange={handleChange}
                                     placeholder="seu@email.com"
-                                    className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border-0 text-foreground placeholder-muted-foreground/50 text-sm focus:outline-none focus:bg-white/10 focus:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)] transition-all duration-200"
+                                    className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border-0 text-foreground placeholder-muted-foreground/50 text-base sm:text-sm focus:outline-none focus:bg-white/10 focus:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)] transition-all duration-200"
                                 />
                             </div>
                         </div>
@@ -184,7 +187,7 @@ export default function ContactSection() {
                                 value={form.message}
                                 onChange={handleChange}
                                 placeholder="Conte sobre seu projeto ou proposta..."
-                                className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border-0 text-foreground placeholder-muted-foreground/50 text-sm focus:outline-none focus:bg-white/10 focus:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)] transition-all duration-200 resize-none"
+                                className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border-0 text-foreground placeholder-muted-foreground/50 text-base sm:text-sm focus:outline-none focus:bg-white/10 focus:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)] transition-all duration-200 resize-none"
                             />
                         </div>
 
@@ -231,20 +234,20 @@ export default function ContactSection() {
                             href={`https://wa.me/5577999106357?text=${encodeURIComponent(`Olá, Anderson! Vim pelo seu portfólio. Tenho um projeto do tipo "${projectType}"${form.name ? ` — meu nome é ${form.name}` : ''}.${form.message ? `\n\n${form.message}` : ''}`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full sm:w-auto sm:ml-3 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-[#25D366]/40 text-[#25D366] font-semibold text-sm hover:bg-[#25D366]/10 transition-all duration-300">
+                            className="w-full sm:w-auto sm:ml-3 mt-3 sm:mt-0 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-[#25D366]/40 text-[#25D366] font-semibold text-sm hover:bg-[#25D366]/10 transition-all duration-300">
                             Enviar pelo WhatsApp
                         </a>
                     </form>
                 </div>
 
-                <div className="animate-on-scroll delay-300 grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <div className="animate-on-scroll delay-300 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-10 md:mb-12">
                     {contactLinks?.map((link) => (
                         <a
                             key={link?.label}
                             href={link?.href}
                             target={link?.href?.startsWith('mailto') ? undefined : '_blank'}
                             rel={link?.href?.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                            className="group flex items-center gap-4 p-5 rounded-2xl border border-white/8 bg-white/2 hover:border-white/16 hover:bg-white/4 transition-all duration-300 text-left"
+                            className="group flex items-center gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl border border-white/8 bg-white/2 hover:border-white/16 hover:bg-white/4 transition-all duration-300 text-left"
                             style={{ background: 'rgba(255,255,255,0.02)' }}
                         >
                             <div
@@ -268,7 +271,7 @@ export default function ContactSection() {
                 <div className="animate-on-scroll delay-400">
                     <a
                         href="mailto:andersonbteixeira@outlook.com"
-                        className="btn-shimmer relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-[#020817] font-semibold text-base hover:bg-primary/90 transition-all duration-300 glow-cyan hover:scale-105 active:scale-95"
+                        className="btn-shimmer relative inline-flex max-w-full items-center justify-center gap-3 px-6 sm:px-8 py-4 rounded-full bg-primary text-[#020817] font-semibold text-base hover:bg-primary/90 transition-all duration-300 glow-cyan hover:scale-105 active:scale-95"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />

@@ -95,7 +95,8 @@ function ParticleNetwork() {
             canvas.style.height = `${height}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            const count = Math.min(70, Math.round((width * height) / 18000));
+            const isSmall = width < 640;
+            const count = Math.min(isSmall ? 32 : 70, Math.round((width * height) / (isSmall ? 22000 : 18000)));
             particles = Array.from({ length: count }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
@@ -151,8 +152,17 @@ function ParticleNetwork() {
                 }
             }
 
-            animationId = requestAnimationFrame(step);
+            if (running) animationId = requestAnimationFrame(step);
         };
+
+        let running = true;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const io = new IntersectionObserver(([entry]) => {
+            const shouldRun = entry.isIntersecting && !document.hidden && !reduceMotion;
+            if (shouldRun && !running) { running = true; animationId = requestAnimationFrame(step); }
+            else if (!shouldRun) { running = false; cancelAnimationFrame(animationId); }
+        });
+        io.observe(canvas);
 
         const handleMouseMove = (e: MouseEvent) => {
             const rect = canvas.getBoundingClientRect();
@@ -165,12 +175,15 @@ function ParticleNetwork() {
         };
 
         resize();
+        if (reduceMotion) { running = false; }
         step();
         window.addEventListener('resize', resize);
         window.addEventListener('mousemove', handleMouseMove);
         window.addEventListener('mouseleave', handleMouseLeave);
 
         return () => {
+            running = false;
+            io.disconnect();
             cancelAnimationFrame(animationId);
             window.removeEventListener('resize', resize);
             window.removeEventListener('mousemove', handleMouseMove);
@@ -202,7 +215,7 @@ export default function HeroSection() {
         el.style.setProperty('--my', `${e.clientY - r.top}px`);
     };
     return (
-        <section id="home" ref={sectionRef} onMouseMove={onMouseMove} className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between border-b border-white/5">
+        <section id="home" ref={sectionRef} onMouseMove={onMouseMove} className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between border-b border-white/5">
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-[#020817]" />
                 <ParticleNetwork />
@@ -210,14 +223,14 @@ export default function HeroSection() {
                 <div className="absolute inset-0 bg-gradient-to-b from-[#020817]/40 via-[#020817]/55 to-[#020817] pointer-events-none" />
                 <div className="hero-portrait-wash absolute inset-0 pointer-events-none" aria-hidden="true" />
                 <div className="grain-overlay" />
-                <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
+                <div className="hidden md:block absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
             </div>
 
             <div className="h-20" />
 
-            <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 pb-16 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-12">
+            <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-10 pb-14 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-10 md:gap-12">
                 <div className="max-w-3xl">
-                    <div className="mb-8 flex flex-wrap items-center gap-2 hero-reveal hero-reveal-delay-1">
+                    <div className="mb-6 md:mb-8 flex flex-wrap items-center gap-2 hero-reveal hero-reveal-delay-1">
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
                         <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -230,17 +243,17 @@ export default function HeroSection() {
                     </div>
 
                     <div className="overflow-hidden mb-3">
-                        <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.92] tracking-tight text-foreground hero-reveal hero-reveal-delay-2">
+                        <h1 className="font-display text-[2.35rem] min-[380px]:text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-foreground hero-reveal hero-reveal-delay-2">
                             <ScrambleText text="Desenvolvedor" startDelay={300} loopEvery={9500} />
                         </h1>
                     </div>
                     <div className="overflow-hidden mb-6">
-                        <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.92] tracking-tight italic hero-reveal hero-reveal-delay-3">
+                        <h1 className="font-display text-[2.35rem] min-[380px]:text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight italic hero-reveal hero-reveal-delay-3">
                             <ScrambleText text="Front-End." className="gradient-text" startDelay={500} loopEvery={9500} />
                         </h1>
                     </div>
 
-                    <p className="text-base md:text-lg font-light leading-relaxed text-muted-foreground max-w-lg hero-reveal hero-reveal-delay-4">
+                    <p className="text-[15px] sm:text-base md:text-lg font-light leading-relaxed text-muted-foreground max-w-lg hero-reveal hero-reveal-delay-4">
                         Construo landingpages, sistemas web e sites responsivos com HTML, CSS e JavaScript — evoluindo para React e Supabase em projetos reais de produção.
                     </p>
 
@@ -250,24 +263,24 @@ export default function HeroSection() {
                         ))}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 mt-8 hero-reveal hero-reveal-delay-4">
-                        <MagneticLink href="#projects" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-[#020817] text-sm font-semibold hover:bg-primary/90 glow-cyan">
+                    <div className="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap items-stretch min-[420px]:items-center gap-3 mt-8 hero-reveal hero-reveal-delay-4">
+                        <MagneticLink href="#projects" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-[#020817] text-sm font-semibold hover:bg-primary/90 glow-cyan">
                             Explorar projetos
                         </MagneticLink>
-                        <MagneticLink href="#contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-white/5">
+                        <MagneticLink href="#contact" className="inline-flex items-center justify-center text-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-white/5">
                             Vamos tirar sua ideia do papel
                         </MagneticLink>
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-6 md:max-w-sm w-full hero-reveal hero-reveal-delay-4">
+                <div className="flex flex-col gap-5 md:gap-6 max-w-[280px] min-[480px]:max-w-xs md:max-w-sm w-full mx-auto md:mx-0 hero-reveal hero-reveal-delay-4">
                     <PortraitScene />
                     <div className="text-center -mt-2">
                         <p className="text-sm font-semibold text-foreground">Anderson Brandão</p>
                         <p className="text-xs text-muted-foreground">Guanambi, Bahia 🇧🇷</p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-center md:justify-start gap-3">
                         {[
                             {
                                 label: 'GitHub',
@@ -301,7 +314,7 @@ export default function HeroSection() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={s.label}
-                                    className="w-10 h-10 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all duration-300">
+                                    className="w-11 h-11 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all duration-300">
 
                                     {s.icon}
                                 </a>
@@ -309,7 +322,7 @@ export default function HeroSection() {
 
                         <a
                             href="#projects"
-                            className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors ml-2">
+                            className="flex items-center gap-2 min-h-[44px] text-sm font-medium text-muted-foreground hover:text-foreground transition-colors ml-2">
 
                             <span className="opacity-70">Ver projetos</span>
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

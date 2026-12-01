@@ -202,7 +202,7 @@ export default function ProjectTypeSelect({ id = 'projectType', value, onChange 
                 aria-activedescendant={open ? `${uid}-opt-${active}` : undefined}
                 onClick={() => (open ? close() : openList())}
                 onKeyDown={onKeyDown}
-                className={`group w-full flex items-center gap-3 pl-2.5 pr-4 py-2.5 rounded-xl text-left text-foreground focus:outline-none transition-all duration-200 ${open ? 'bg-[#0D1D35] shadow-[0_0_28px_-8px_rgba(6,182,212,0.6)]' : 'bg-white/[0.06] hover:bg-white/10 focus-visible:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)]'}`}>
+                className={`group w-full flex items-center gap-3 pl-2.5 pr-4 py-2.5 min-h-[52px] rounded-xl text-left text-foreground focus:outline-none transition-all duration-200 ${open ? 'bg-[#0D1D35] shadow-[0_0_28px_-8px_rgba(6,182,212,0.6)]' : 'bg-white/[0.06] hover:bg-white/10 focus-visible:shadow-[0_0_24px_-8px_rgba(6,182,212,0.6)]'}`}>
                 <span
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200"
                     style={{ color: selected.accent, background: `${selected.accent}1F` }}>
@@ -227,7 +227,7 @@ export default function ProjectTypeSelect({ id = 'projectType', value, onChange 
                 aria-label="Tipo de projeto"
                 aria-hidden={!open}
                 tabIndex={-1}
-                className={`absolute left-0 right-0 top-full z-30 mt-2 max-h-[340px] overflow-y-auto rounded-2xl bg-[#08121F]/95 p-1.5 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75),0_0_40px_-12px_rgba(6,182,212,0.35)] origin-top transition-all duration-200 ${open ? 'opacity-100 translate-y-0 scale-100' : 'pointer-events-none opacity-0 -translate-y-1 scale-[0.98]'}`}>
+                className={`absolute left-0 right-0 top-full z-30 mt-2 max-h-[min(340px,50dvh)] overflow-y-auto overscroll-contain rounded-2xl bg-[#08121F]/95 p-1.5 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75),0_0_40px_-12px_rgba(6,182,212,0.35)] origin-top transition-all duration-200 ${open ? 'opacity-100 translate-y-0 scale-100' : 'pointer-events-none opacity-0 -translate-y-1 scale-[0.98]'}`}>
                 {options.map((o, i) => {
                     const isSel = i === selectedIndex;
                     const isActive = i === active;
@@ -240,7 +240,7 @@ export default function ProjectTypeSelect({ id = 'projectType', value, onChange 
                             onMouseEnter={() => setActive(i)}
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => choose(i)}
-                            className={`relative flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 transition-colors duration-150 ${isActive ? 'bg-primary/10' : ''}`}>
+                            className={`relative flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-150 ${isActive ? 'bg-primary/10' : ''}`}>
                             <span
                                 className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-primary transition-opacity duration-150 ${isActive ? 'opacity-100' : 'opacity-0'}`} />
                             <span

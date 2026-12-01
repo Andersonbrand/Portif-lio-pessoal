@@ -35,9 +35,9 @@ const socialLinks = [
 
 export default function Footer() {
     return (
-        <footer className="border-t border-white/5 bg-[#020817] pt-16 pb-8 px-6 md:px-10">
+        <footer className="border-t border-white/5 bg-[#020817] pt-12 md:pt-16 pb-8 px-5 sm:px-6 md:px-10">
             <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/5">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 pb-10 md:pb-12 border-b border-white/5">
                     <div className="md:col-span-2">
                         <div className="flex items-center gap-2 mb-4">
                             <AppLogo size={32} iconName="CodeBracketIcon" className="text-primary" />
@@ -54,7 +54,7 @@ export default function Footer() {
                         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-4">Navegação</p>
                         <ul className="space-y-2.5 text-sm text-muted-foreground">
                             {[['Início', '#home'], ['Sobre mim', '#about'], ['Experiência', '#experience'], ['Projetos', '#projects'], ['Soluções', '#services'], ['Contato', '#contact']].map(([l, h]) => (
-                                <li key={h}><a href={h} className="hover:text-foreground transition-colors">{l}</a></li>
+                                <li key={h}><a href={h} className="inline-block py-2 hover:text-foreground transition-colors">{l}</a></li>
                             ))}
                         </ul>
                     </div>
@@ -62,8 +62,8 @@ export default function Footer() {
                     <div>
                         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-4">Contato</p>
                         <ul className="space-y-2.5 text-sm text-muted-foreground">
-                            <li><a href="mailto:andersonbteixeira@outlook.com" className="hover:text-foreground transition-colors break-all">andersonbteixeira@outlook.com</a></li>
-                            <li><a href="https://wa.me/5577999106357" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">(77) 99910-6357</a></li>
+                            <li><a href="mailto:andersonbteixeira@outlook.com" className="inline-block py-2 hover:text-foreground transition-colors break-all">andersonbteixeira@outlook.com</a></li>
+                            <li><a href="https://wa.me/5577999106357" target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-foreground transition-colors">(77) 99910-6357</a></li>
                             <li>Guanambi, BA — Brasil</li>
                         </ul>
                         <div className="flex items-center gap-3 mt-5">
@@ -74,7 +74,7 @@ export default function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={s?.label}
-                                    className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
+                                    className="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
                                 >
                                     {s?.icon}
                                 </a>
@@ -85,7 +85,7 @@ export default function Footer() {
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-xs text-muted-foreground">
                     <p>© {new Date().getFullYear()} Anderson Brandão. Todos os direitos reservados.</p>
-                    <a href="#home" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+                    <a href="#home" className="inline-flex items-center gap-1.5 py-2 hover:text-primary transition-colors">
                         Voltar ao topo
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                     </a>

@@ -21,7 +21,8 @@ const lines: Token[][] = [
     [['const ', 'kw'], ['anderson', 'var'], [' = {', 'pun']],
     [['  nome', 'prop'], [': ', 'pun'], ["'Anderson Brandão'", 'str'], [',', 'pun']],
     [['  foco', 'prop'], [': ', 'pun'], ["'Front-End'", 'str'], [',', 'pun']],
-    [['  stack', 'prop'], [': [', 'pun'], ["'HTML'", 'str'], [', ', 'pun'], ["'CSS'", 'str'], [', ', 'pun'], ["'JS'", 'str'], [', ', 'pun'], ["'React'", 'str'], [', ', 'pun'], ["'Supabase'", 'str'], ['],', 'pun']],
+    [['  stack', 'prop'], [': [', 'pun'], ["'HTML'", 'str'], [', ', 'pun'], ["'CSS'", 'str'], [', ', 'pun'], ["'JS'", 'str'], [',', 'pun']],
+    [['    ', 'plain'], ["'React'", 'str'], [', ', 'pun'], ["'Supabase'", 'str'], ['],', 'pun']],
     [['  freelancer', 'prop'], [': ', 'pun'], ["'desde 2023'", 'str'], [',', 'pun']],
     [['  emProducao', 'prop'], [': ', 'pun'], ["'LogiFlow'", 'str'], [',', 'pun']],
     [['};', 'pun']],
@@ -120,7 +121,7 @@ export default function CodeScene() {
         const isLastLine = li === lines.length - 1;
         return (
             <div key={li} className="flex min-h-[1.55em]">
-                <span className="w-7 shrink-0 select-none text-right pr-3 text-[#334155]">{li + 1}</span>
+                <span className="w-6 sm:w-7 shrink-0 select-none text-right pr-2 sm:pr-3 text-[#334155]">{li + 1}</span>
                 <span className="whitespace-pre">
                     {parts}
                     {done && isLastLine && <span className="code-cursor" />}
@@ -134,7 +135,7 @@ export default function CodeScene() {
             ref={wrapRef}
             onMouseMove={onMove}
             onMouseLeave={onLeave}
-            className="relative w-full max-w-md mx-auto lg:mx-0"
+            className="relative w-full max-w-md mx-auto lg:mx-0 pb-8 pt-2"
             role="img"
             aria-label="Janela de código mostrando o perfil de Anderson Brandão: desenvolvedor Front-End com HTML, CSS, JavaScript, React e Supabase, freelancer desde 2023">
 
@@ -145,7 +146,7 @@ export default function CodeScene() {
                 className="relative code-tilt"
                 style={{ transform: 'perspective(1000px) rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -4deg))' }}>
 
-                <div className="relative h-[480px] rounded-2xl overflow-hidden border border-white/10 gradient-border bg-[#050D1F] shadow-2xl shadow-primary/10">
+                <div className="relative h-[440px] sm:h-[480px] rounded-2xl overflow-hidden border border-white/10 gradient-border bg-[#050D1F] shadow-2xl shadow-primary/10">
 
                     {/* chuva de código ao fundo */}
                     <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.16]" aria-hidden="true">
@@ -186,7 +187,7 @@ export default function CodeScene() {
                     </div>
 
                     {/* código */}
-                    <div className="relative px-4 py-5 font-mono text-[12.5px] sm:text-[13px] leading-[1.55] overflow-hidden" aria-hidden="true">
+                    <div className="relative px-4 py-5 font-mono text-[10.5px] min-[400px]:text-[12px] sm:text-[13px] leading-[1.55] overflow-hidden" aria-hidden="true">
                         {renderedLines}
                     </div>
 
@@ -217,7 +218,7 @@ export default function CodeScene() {
                 ))}
 
                 {/* badge Freelancer (mantido) */}
-                <div className="absolute -bottom-6 -right-4 sm:-right-6 p-4 rounded-xl border border-white/10 bg-[#0A1628]/90 backdrop-blur-md shadow-2xl animate-float">
+                <div className="absolute -bottom-2 -right-1 sm:-bottom-6 sm:-right-6 p-3 sm:p-4 rounded-xl border border-white/10 bg-[#0A1628]/90 backdrop-blur-md shadow-2xl animate-float">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -232,7 +233,7 @@ export default function CodeScene() {
                 </div>
 
                 {/* tag <FrontEnd /> (mantida) */}
-                <div className="absolute -top-4 -left-4 px-3 py-2 rounded-xl border border-white/10 bg-[#0A1628]/90 backdrop-blur-md shadow-xl">
+                <div className="absolute -top-3 -left-1 sm:-top-4 sm:-left-4 px-3 py-2 rounded-xl border border-white/10 bg-[#0A1628]/90 backdrop-blur-md shadow-xl">
                     <p className="text-xs font-mono text-primary">{'<FrontEnd />'}</p>
                 </div>
             </div>
