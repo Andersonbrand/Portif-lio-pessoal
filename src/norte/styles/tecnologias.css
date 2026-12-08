@@ -1,0 +1,101 @@
+/* 6. stack: carrossel de tecnologias. Duas faixas andando em sentidos opostos; cada peça leva o ícone oficial na cor da marca. */
+.stack__intro { margin-top: 22px; max-width: 44ch; }
+
+.norte section > .marq {
+  position: relative;
+  /* sangra até as bordas da tela (a seção tem margem lateral) */
+  margin-inline: calc(var(--margem) * -1);
+  overflow: hidden;
+  padding-block: 10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.marq + .marq { margin-top: 6px; }
+.marq__trilho {
+  display: flex;
+  width: max-content;
+  animation: marq 56s linear infinite;
+  will-change: transform;
+}
+.marq--volta .marq__trilho { animation-direction: reverse; animation-duration: 64s; }
+.marq__grupo { display: flex; gap: 14px; padding-right: 14px; list-style: none; margin: 0; }
+@keyframes marq { to { transform: translate3d(-50%, 0, 0); } }
+:where(html:not(.is-scrolling)) .marq:hover .marq__trilho { animation-play-state: paused; }
+
+.tec {
+  --cor: var(--acento);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  width: clamp(124px, 11vw, 164px);
+  aspect-ratio: 1 / 1.08;
+  padding: 14px 10px;
+  border: 1px solid var(--fio);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--cor) 10%, transparent) 0, transparent 62%),
+    color-mix(in srgb, var(--tinta) 3%, var(--preto-topo));
+  overflow: hidden;
+  transition: border-color 0.5s var(--ease-snap), transform 0.5s var(--ease-snap), background-color 0.5s var(--ease-snap);
+}
+/* a luz da marca por baixo do ícone */
+.tec::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 90%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cor) 26%, transparent), transparent);
+  opacity: 0.55;
+  transition: opacity 0.5s var(--ease-snap), scale 0.5s var(--ease-snap);
+  pointer-events: none;
+}
+.tec__icone {
+  position: relative;
+  z-index: 1;
+  width: clamp(38px, 3.5vw, 50px);
+  height: auto;
+  margin-bottom: 8px;
+  fill: var(--cor);
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--cor) 45%, transparent));
+}
+.tec__nome {
+  position: relative;
+  z-index: 1;
+  font-stretch: var(--ui-largura);
+  font-weight: 560;
+  font-size: clamp(13px, 1.05vw, 15px);
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+  text-align: center;
+}
+.tec__nivel {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  color: var(--tinta-3);
+  text-align: center;
+}
+:where(html:not(.is-scrolling)) .tec:hover {
+  border-color: color-mix(in srgb, var(--cor) 55%, transparent);
+  transform: translateY(-5px);
+}
+:where(html:not(.is-scrolling)) .tec:hover::after { opacity: 1; scale: 1.2; }
+
+@media (max-width: 760px) {
+  .marq__grupo { gap: 10px; padding-right: 10px; }
+  .tec { width: 108px; border-radius: 14px; }
+  .marq__trilho { animation-duration: 44s; }
+  .marq--volta .marq__trilho { animation-duration: 52s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .norte section > .marq { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+  .marq__trilho { animation: none; }
+  .marq__grupo[aria-hidden='true'] { display: none; }
+  .marq--volta { display: none; }
+  .tec, .tec::after { transition: none; }
+}

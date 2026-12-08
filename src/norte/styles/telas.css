@@ -1,0 +1,104 @@
+/* Visualizador de telas dos projetos: mesma linguagem das linhas (fios, tipografia larga, acento só como luz). */
+.item-wrap { list-style: none; }
+.lista-wrap { position: relative; }
+.item { font: inherit; background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; }
+button.item { appearance: none; }
+
+.norte section > .telas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 40px);
+  padding-bottom: max(clamp(10px, 3vw, 40px), env(safe-area-inset-bottom));
+  animation: telas-entra 0.45s var(--ease-out) both;
+}
+.telas__fundo {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--preto) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.telas__caixa {
+  position: relative;
+  width: min(1080px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--preto-topo);
+  border: 1px solid var(--fio-forte);
+  border-radius: 6px;
+}
+.telas__topo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 6px 6px clamp(16px, 2.4vw, 28px);
+  background: var(--preto-topo);
+  border-bottom: 1px solid var(--fio);
+}
+.telas__nome {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-stretch: 118%;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--tinta);
+}
+.telas__conta { font-size: 13px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.telas__fechar,
+.telas__nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--tinta);
+  transition: color var(--t-micro) var(--ease-snap), background var(--t-micro) var(--ease-snap);
+}
+.telas__fechar:focus-visible,
+.telas__nav:focus-visible,
+.telas__pontos button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+:where(html:not(.is-scrolling)) .telas__fechar:hover,
+:where(html:not(.is-scrolling)) .telas__nav:hover { color: var(--acento-claro); background: color-mix(in srgb, var(--tinta) 8%, transparent); }
+.telas__palco { position: relative; aspect-ratio: 16 / 10; background: var(--preto); overflow: hidden; }
+.telas__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: telas-troca 0.6s var(--ease-out) both; }
+.telas__nav { position: absolute; top: 50%; translate: 0 -50%; background: color-mix(in srgb, var(--preto) 72%, transparent); border: 1px solid var(--fio); }
+.telas__nav--ant { left: 8px; }
+.telas__nav--prox { right: 8px; }
+.telas__selo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--tinta-2);
+  background: color-mix(in srgb, var(--preto) 82%, transparent);
+  border: 1px solid var(--fio);
+}
+.telas__legenda { padding: clamp(18px, 3vw, 32px) clamp(16px, 2.6vw, 32px) 12px; }
+.telas__titulo { font-stretch: 118%; font-weight: 600; font-size: clamp(19px, 2.2vw, 26px); color: var(--tinta); margin-bottom: 8px; }
+.telas__texto { max-width: 62ch; min-height: 3em; font-size: 15px; line-height: 1.55; color: var(--tinta-2); margin-bottom: 14px; }
+.telas__pontos { display: flex; justify-content: center; }
+.telas__pontos button { display: grid; place-items: center; width: 32px; height: 44px; }
+.telas__pontos span { display: block; width: 6px; height: 6px; border-radius: 99px; background: var(--fio-forte); transition: width 0.4s var(--ease-snap), background 0.4s var(--ease-snap), box-shadow 0.4s var(--ease-snap); }
+.telas__pontos .is-ativo span { width: 22px; background: var(--acento); box-shadow: 0 0 12px var(--acento-brilho, var(--acento)); }
+@keyframes telas-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes telas-troca { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .telas__palco { aspect-ratio: 4 / 3; }
+  .telas__selo { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .norte section > .telas, .telas__img { animation: none; }
+}

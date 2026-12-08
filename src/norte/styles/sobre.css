@@ -1,0 +1,54 @@
+/* 2. sobre: título à esquerda, texto à direita, três princípios em texto (nenhum card) */
+.sobre {
+  position: relative;
+  padding: 18vh var(--margem) 8vh;
+}
+.sobre__topo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+}
+.sobre__titulo { grid-column: 1 / span 6; }
+.sobre__texto { grid-column: 8 / span 5; }
+.sobre__lead {
+  margin-bottom: 22px;
+  font-size: clamp(19px, 1.62vw, 26px);
+  line-height: 1.22;
+  color: var(--tinta);
+}
+.sobre__texto .corpo { max-width: 40ch; }
+.sobre__principios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin-top: clamp(56px, 11vh, 130px);
+  padding-top: 26px;
+  border-top: 1px solid var(--fio);
+}
+.sobre__nome {
+  margin-bottom: 10px;
+  font-stretch: var(--ui-largura);
+  font-weight: 500;
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+.sobre__principios .corpo { max-width: 30ch; }
+.sobre__principios li {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + 180ms);
+}
+.sobre__principios.is-visivel li { opacity: 1; transform: none; }
+/* os corpos dos princípios já entram com o item */
+.sobre__principios .corpo { opacity: 1; transform: none; transition: none; }
+
+@media (max-width: 760px) {
+  .sobre { padding: 14vh var(--margem) 4vh; }
+  .sobre__topo { display: block; }
+  .sobre__texto { margin-top: 30px; }
+  .sobre__principios { grid-template-columns: 1fr; row-gap: 26px; margin-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sobre__principios li { opacity: 1; transform: none; transition: none; }
+}

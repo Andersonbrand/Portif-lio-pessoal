@@ -50,7 +50,7 @@ export default function PageLoader() {
                 <div className="font-display text-6xl md:text-7xl font-light text-foreground tabular-nums leading-none">
                     {String(progress).padStart(3, '0')}<small className="text-lg text-primary ml-1">%</small>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Front-End · React · Supabase</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Full-Stack · React · Supabase</span>
             </div>
         </div>
     );

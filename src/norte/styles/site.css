@@ -1,0 +1,17 @@
+/* Folha única da home. Ordem: a fonte, o Lenis, os tokens, a base e uma folha por seção, na ordem da página.
+   Importada UMA vez, por src/norte/Norte.tsx (no App Router o CSS importado por um componente vale para a rota). */
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'lenis/dist/lenis.css';
+@import './tokens.css';
+@import './base.css';
+@import './nav.css';
+@import './hero.css';
+@import './sobre.css';
+@import './numeros.css';
+@import './lista.css';
+@import './tecnologias.css';
+@import './fluxo.css';
+@import './mural.css';
+@import './telas.css';
+@import './contato.css';
+@import './fecho.css';

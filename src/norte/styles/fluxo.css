@@ -1,0 +1,139 @@
+/* Projetos em cartas 3D: a carta do meio de frente, as outras viradas e recuadas (coverflow). */
+.fluxo {
+  --w: clamp(300px, 46vw, 640px);
+  position: relative;
+  margin-top: clamp(28px, 5vh, 56px);
+  outline: none;
+}
+.fluxo__palco {
+  position: relative;
+  height: calc(var(--w) * 0.625 + 60px);
+  perspective: 1700px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.fluxo__palco:active { cursor: grabbing; }
+.carta {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  width: var(--w);
+  aspect-ratio: 16 / 10;
+  margin-left: calc(var(--w) / -2);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--fio-forte);
+  background: var(--preto-topo);
+  color: var(--tinta);
+  transform-style: preserve-3d;
+  transform:
+    translate3d(calc(var(--d) * var(--w) * 0.6), 0, calc(var(--ad) * -150px))
+    rotateY(calc(var(--d) * -30deg))
+    scale(calc(1 - var(--ad) * 0.04));
+  z-index: calc(10 - var(--ad));
+  filter: brightness(calc(1 - var(--ad) * 0.24));
+  opacity: 1;
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.85);
+  transition: transform 0.9s var(--ease-out), filter 0.9s var(--ease-out), opacity 0.7s var(--ease-out), box-shadow 0.9s var(--ease-out), border-color 0.6s;
+  cursor: pointer;
+}
+.carta.is-longe { opacity: 0; pointer-events: none; }
+.carta.is-centro { border-color: color-mix(in srgb, var(--acento) 42%, var(--fio-forte)); box-shadow: 0 40px 90px -24px rgba(0, 0, 0, 0.9), 0 0 70px -24px var(--acento-brilho); }
+.carta:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+.carta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; pointer-events: none; }
+.carta__veu { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(10, 9, 8, 0.78) 100%); pointer-events: none; }
+.carta__nome {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  right: 130px;
+  z-index: 1;
+  text-align: left;
+  font-stretch: 118%;
+  font-weight: 600;
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.15;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.carta.is-centro .carta__nome { opacity: 1; }
+.carta__acao {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--preto);
+  background: var(--tinta);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--ease-out) 0.2s, transform 0.5s var(--ease-out) 0.2s;
+}
+.carta__acao svg { width: 12px; height: 12px; }
+.carta.is-centro .carta__acao { opacity: 1; transform: none; }
+/* sem a imagem do projeto: fundo com o nome */
+.carta.sem-img { background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--acento) 16%, var(--fantasma)), var(--preto-topo)); }
+.carta.sem-img img { display: none; }
+.carta.sem-img .carta__nome { opacity: 1; right: 18px; bottom: auto; top: 50%; translate: 0 -50%; font-size: clamp(18px, 2.2vw, 28px); }
+
+.fluxo__info { text-align: center; margin-top: 4px; min-height: 64px; }
+.fluxo__titulo {
+  font-stretch: 118%;
+  font-weight: 600;
+  font-size: clamp(20px, 2.2vw, 28px);
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+  animation: fluxo-troca 0.7s var(--ease-out) both;
+}
+.fluxo__tags { margin-top: 4px; font-size: 14px; color: var(--tinta-3); animation: fluxo-troca 0.7s var(--ease-out) 0.05s both; }
+@keyframes fluxo-troca { from { opacity: 0; transform: translateY(8px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+.fluxo__controles {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  margin: 16px auto 0;
+  padding: 4px;
+  border: 1px solid var(--fio-forte);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 4%, var(--preto));
+}
+.fluxo__conta { padding: 0 14px 0 12px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.fluxo__controles button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--tinta);
+  transition: background-color var(--t-micro) var(--ease-snap), color var(--t-micro) var(--ease-snap);
+}
+.fluxo__controles button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+:where(html:not(.is-scrolling)) .fluxo__controles button:hover { background: color-mix(in srgb, var(--tinta) 10%, transparent); color: var(--acento-claro); }
+.fluxo__play { background: var(--tinta); color: var(--preto) !important; }
+:where(html:not(.is-scrolling)) .fluxo__controles .fluxo__play:hover { background: var(--acento-claro); }
+.fluxo__dica { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--tinta-3); }
+
+.lista-rotulo { margin-top: clamp(56px, 10vh, 110px); font-size: var(--t-pequeno); color: var(--tinta-3); }
+
+@media (max-width: 760px) {
+  .fluxo { --w: min(76vw, 420px); }
+  .carta { border-radius: 12px; transform: translate3d(calc(var(--d) * var(--w) * 0.7), 0, calc(var(--ad) * -120px)) rotateY(calc(var(--d) * -24deg)) scale(calc(1 - var(--ad) * 0.04)); }
+  .carta[style*='--ad: 2'] { opacity: 0; pointer-events: none; }
+  .carta__nome { right: 112px; left: 14px; bottom: 14px; font-size: 14px; }
+  .carta__acao { right: 10px; bottom: 10px; padding: 7px 12px 7px 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta, .carta__acao, .carta__nome { transition: none; }
+  .fluxo__titulo, .fluxo__tags { animation: none; }
+}

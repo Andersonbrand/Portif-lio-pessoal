@@ -1,0 +1,78 @@
+/* Aplicações na prática: um mural de telas inclinado em 3D, em colunas que sobem e descem, com a tela do mouse em destaque. */
+.exemplos__intro { margin-top: 22px; max-width: 46ch; }
+.mural {
+  position: relative;
+  height: clamp(460px, 78vh, 760px);
+  margin-top: clamp(24px, 5vh, 56px);
+  margin-inline: calc(var(--margem) * -1);
+  overflow: hidden;
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+  /* vinheta: o mural nasce do escuro e some nele */
+  -webkit-mask-image: radial-gradient(ellipse 72% 50% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 50% at 50% 50%, #000 30%, transparent 100%);
+}
+.mural__plano {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, clamp(220px, 21vw, 340px));
+  gap: clamp(14px, 1.6vw, 24px);
+  transform-style: preserve-3d;
+  transform:
+    translate(-50%, -50%)
+    rotateX(calc(46deg + var(--my) * 4deg))
+    rotateY(calc(var(--mx) * 5deg))
+    rotateZ(calc(-24deg + var(--mx) * 2.5deg));
+  will-change: transform;
+}
+.mural__coluna {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  animation: mural-desce 70s linear infinite;
+  animation-delay: calc(var(--c) * -9s);
+}
+.mural__coluna--sobe { animation-name: mural-sobe; animation-duration: 82s; }
+@keyframes mural-desce { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes mural-sobe { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+.mural__coluna:hover { animation-play-state: paused; }
+
+.mural__carta {
+  position: relative;
+  padding: 8px;
+  border: 1px solid var(--fio);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tinta) 4%, var(--preto-topo));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out), border-color 0.5s, background-color 0.5s, box-shadow 0.6s var(--ease-out), filter 0.6s;
+  filter: brightness(0.82);
+}
+.mural__tela { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--preto); }
+.mural__tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; pointer-events: none; }
+.mural__tela.sem-img { background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--acento) 14%, var(--fantasma)), var(--preto-topo)); }
+.mural__tela.sem-img img { display: none; }
+:where(html:not(.is-scrolling)) .mural__carta:hover {
+  transform: translate3d(0, 0, 70px);
+  filter: brightness(1.08);
+  border-color: color-mix(in srgb, var(--acento) 55%, transparent);
+  background: color-mix(in srgb, var(--tinta) 8%, var(--preto-topo));
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9), 0 0 60px -22px var(--acento-brilho);
+}
+
+@media (max-width: 760px) {
+  .mural { height: clamp(420px, 70svh, 620px); perspective: 1000px; }
+  .mural__plano { grid-template-columns: repeat(4, 200px); gap: 12px; transform: translate(-50%, -50%) rotateX(44deg) rotateZ(-22deg); }
+  .mural__coluna { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mural__coluna { animation: none; }
+  .mural__carta:nth-child(n + 7) { display: none; }
+}

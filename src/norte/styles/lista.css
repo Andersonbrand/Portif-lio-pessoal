@@ -1,0 +1,196 @@
+/* Linhas em tipografia larga, separadas por fios: ponto · nome · texto · lado. É o layout dos planos da Norte,
+   usado na experiência, nos projetos e nas soluções. Nada de cards. */
+.experiencia,
+.projetos,
+.exemplos,
+.stack,
+.solucoes {
+  position: relative;
+  padding: 14vh var(--margem) 10vh;
+}
+.topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(40px, 7vh, 84px);
+}
+.topo__link { padding-bottom: 0.6em; }
+
+.lista { border-bottom: 1px solid var(--fio); }
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(26px, 2.4vw, 40px) minmax(0, 1.25fr) minmax(0, 1fr) clamp(140px, 12vw, 190px);
+  align-items: center;
+  column-gap: var(--gap);
+  width: 100%;
+  padding: clamp(20px, 3vh, 34px) 0;
+  border-top: 1px solid var(--fio);
+  text-align: left;
+  color: var(--tinta);
+}
+.lista--simples .item { grid-template-columns: clamp(26px, 2.4vw, 40px) minmax(0, 1.25fr) minmax(0, 1fr); }
+.item__ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--tinta-3);
+  transform: scale(0);
+  transition: transform var(--t-micro) var(--ease-snap), background-color var(--t-micro) var(--ease-snap), box-shadow var(--t-micro) var(--ease-snap);
+}
+.item__num {
+  font-stretch: var(--ui-largura);
+  font-size: 13px;
+  color: var(--tinta-3);
+  transition: color var(--t-micro) var(--ease-snap);
+}
+.item__nome {
+  justify-self: start;
+  font-stretch: var(--larga);
+  font-weight: 450;
+  font-size: clamp(28px, 3.7vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  transition: transform 0.6s var(--ease-snap);
+}
+.item__spec {
+  font-size: var(--t-corpo);
+  line-height: 1.5;
+  color: var(--tinta-2);
+  max-width: 46ch;
+  transition: color var(--t-micro) var(--ease-snap);
+}
+.item__tags {
+  display: block;
+  margin-bottom: 6px;
+  font-stretch: var(--ui-largura);
+  font-weight: 450;
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+.item__lado {
+  justify-self: end;
+  font-stretch: var(--ui-largura);
+  font-size: var(--t-ui);
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+.item__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  font-stretch: var(--ui-largura);
+  font-weight: 450;
+  font-size: var(--t-ui);
+  color: var(--tinta);
+  white-space: nowrap;
+}
+.item__acao svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease-snap);
+}
+.item__acao--quieta { color: var(--tinta-3); }
+
+/* hover, foco e toque: o nome anda 14 px, o ponto acende */
+:where(html:not(.is-scrolling)) .item:hover .item__nome,
+.item.is-toque .item__nome,
+.item:focus-visible .item__nome { transform: translateX(14px); }
+:where(html:not(.is-scrolling)) .item:hover .item__ponto,
+.item.is-toque .item__ponto,
+.item:focus-visible .item__ponto {
+  transform: scale(1);
+  background: var(--acento);
+  box-shadow: inset 0 0 0 1px var(--acento), 0 0 16px 3px var(--acento-brilho);
+}
+:where(html:not(.is-scrolling)) .item:hover .item__num,
+.item.is-toque .item__num { color: var(--acento); }
+:where(html:not(.is-scrolling)) .item:hover .item__spec,
+.item.is-toque .item__spec { color: var(--tinta); }
+:where(html:not(.is-scrolling)) a.item:hover .item__acao svg,
+:where(html:not(.is-scrolling)) button.item:hover .item__acao svg,
+a.item.is-toque .item__acao svg,
+button.item.is-toque .item__acao svg { transform: translate(3px, -3px); }
+.item:active .item__nome { transform: translateX(14px) scale(0.98); }
+a.item:focus-visible,
+button.item:focus-visible { outline-offset: -2px; }
+
+/* entrada: cada linha sobe uma vez quando a lista aparece */
+.lista .item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: color var(--t-micro) var(--ease-snap), opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: 0s, calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms);
+}
+.lista.is-visivel .item { opacity: 1; transform: none; }
+/* o texto dentro da linha não entra duas vezes */
+[data-revela] .item .corpo { opacity: 1; transform: none; transition: none; }
+
+/* passos (soluções): cinco colunas, só tipografia e fios */
+.passos { margin-top: clamp(64px, 12vh, 140px); }
+.passos__titulo { max-width: 24ch; margin-bottom: clamp(28px, 5vh, 56px); color: var(--tinta); }
+.passos__lista {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.passos__lista li { padding-top: 18px; border-top: 1px solid var(--fio-forte); }
+.passos__num {
+  display: block;
+  margin-bottom: 18px;
+  font-stretch: var(--larga);
+  font-size: clamp(34px, 3.4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--acento);
+}
+.passos__nome {
+  margin-bottom: 8px;
+  font-stretch: var(--ui-largura);
+  font-weight: 500;
+  font-size: clamp(16px, 1.25vw, 19px);
+}
+.passos__lista .corpo { max-width: 24ch; font-size: 14.5px; opacity: 1; transform: none; transition: none; }
+.passos__lista li {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + 200ms);
+}
+.passos.is-visivel .passos__lista li { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .experiencia, .projetos, .exemplos, .stack, .solucoes { padding: 12vh var(--margem) 8vh; }
+  .topo { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .item,
+  .lista--simples .item {
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    grid-template-areas: 'ponto nome lado' '. spec spec';
+    row-gap: 10px;
+    column-gap: 10px;
+    align-items: start;
+  }
+  .item__ponto, .item__num { grid-area: ponto; align-self: start; margin-top: 0.6em; }
+  .item__nome { grid-area: nome; font-size: clamp(25px, 7.4vw, 34px); font-stretch: 112%; }
+  .item__spec { grid-area: spec; font-size: 14.5px; }
+  .item__lado, .item__acao { grid-area: lado; align-self: start; margin-top: 0.5em; font-size: 12.5px; }
+  .item__lado { white-space: normal; text-align: right; max-width: 11ch; }
+  .item__acao svg { width: 14px; height: 14px; }
+  :where(html:not(.is-scrolling)) .item:hover .item__nome,
+  .item.is-toque .item__nome,
+  .item:focus-visible .item__nome { transform: translateX(6px); }
+  .passos__lista { grid-template-columns: 1fr; row-gap: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista .item, .passos__lista li { opacity: 1; transform: none; transition: color var(--t-micro) var(--ease-snap); }
+  .item__nome { transition: none; }
+}

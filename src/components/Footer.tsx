@@ -46,7 +46,7 @@ export default function Footer() {
                             </span>
                         </div>
                         <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-                            Desenvolvedor Front-End em Guanambi, Bahia. Landingpages, sistemas web e sites responsivos com React e Supabase.
+                            Desenvolvedor Full-Stack em Guanambi, Bahia. Landingpages, sistemas web e sites responsivos com React e Supabase.
                         </p>
                     </div>
 

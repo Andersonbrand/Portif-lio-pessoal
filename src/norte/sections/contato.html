@@ -1,0 +1,57 @@
+<!-- 8. CONTATO: a linha de formulário da Norte, ligada ao /api/contact; o seletor de tipo e a grade de pontos reativa ao mouse -->
+<section class="contato" id="contato" data-secao="contato">
+  <canvas class="grade" aria-hidden="true" data-grade></canvas>
+  <div class="contato__topo" data-revela>
+    <h2 class="titulo">
+      <span class="linha"><span>Vamos tirar sua</span></span>
+      <span class="linha"><span>ideia do papel.</span></span>
+    </h2>
+    <p class="corpo">Conte o que você precisa. A resposta chega por e-mail, ou pelo WhatsApp, se preferir.</p>
+  </div>
+
+  <form class="linha-form" novalidate data-contato data-revela>
+    <div class="seletor" data-seletor>
+      <span class="campo__rotulo" id="rotulo-tipo">Tipo de projeto</span>
+      <button class="seletor__botao" id="tipo-projeto" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="lista-tipo" aria-labelledby="rotulo-tipo tipo-valor">
+        <span class="opcao__icone" data-icone><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></span>
+        <span class="opcao__texto"><b id="tipo-valor" data-valor>Website</b><small data-dica>Site institucional completo</small></span>
+        <svg class="seletor__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="seletor__lista" id="lista-tipo" role="listbox" aria-label="Tipo de projeto" tabindex="-1" data-lenis-prevent>
+        <li class="opcao" id="opcao-0" role="option" aria-selected="true" data-tipo="Website" data-dica="Site institucional completo"><span class="opcao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></span><span class="opcao__texto"><b>Website</b><small>Site institucional completo</small></span><svg class="opcao__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+        <li class="opcao" id="opcao-1" role="option" aria-selected="false" data-tipo="Landing page" data-dica="Página focada em conversão"><span class="opcao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span class="opcao__texto"><b>Landing page</b><small>Página focada em conversão</small></span><svg class="opcao__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+        <li class="opcao" id="opcao-2" role="option" aria-selected="false" data-tipo="Sistema web" data-dica="Painéis, dashboards e fluxos"><span class="opcao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span class="opcao__texto"><b>Sistema web</b><small>Painéis, dashboards e fluxos</small></span><svg class="opcao__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+        <li class="opcao" id="opcao-3" role="option" aria-selected="false" data-tipo="E-commerce / catálogo" data-dica="Loja ou catálogo com pedido"><span class="opcao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="opcao__texto"><b>E-commerce / catálogo</b><small>Loja ou catálogo com pedido</small></span><svg class="opcao__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+        <li class="opcao" id="opcao-4" role="option" aria-selected="false" data-tipo="Melhoria de site existente" data-dica="Layout, performance e responsivo"><span class="opcao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="opcao__texto"><b>Melhoria de site existente</b><small>Layout, performance e responsivo</small></span><svg class="opcao__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+        <li class="opcao" id="opcao-5" role="option" aria-selected="false" data-tipo="Outro" data-dica="Conte sua ideia na mensagem"><span class="opcao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="opcao__texto"><b>Outro</b><small>Conte sua ideia na mensagem</small></span><svg class="opcao__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+      </ul>
+    </div>
+
+    <label class="campo campo--nome">
+      <span class="campo__rotulo">Seu nome</span>
+      <input class="campo__input" name="name" type="text" autocomplete="name" data-min="2" data-vazio="Diga como posso te chamar." data-ruim="Escreva seu nome." placeholder="Maria Souza">
+      <span class="campo__linha" aria-hidden="true"></span>
+      <span class="campo__erro" aria-live="polite"></span>
+    </label>
+    <label class="campo campo--email">
+      <span class="campo__rotulo">Seu e-mail</span>
+      <input class="campo__input" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" data-vazio="Preciso do seu e-mail para responder." data-ruim="Esse e-mail parece incompleto." placeholder="voce@email.com">
+      <span class="campo__linha" aria-hidden="true"></span>
+      <span class="campo__erro" aria-live="polite"></span>
+    </label>
+    <label class="campo campo--mensagem">
+      <span class="campo__rotulo">Sobre o projeto</span>
+      <textarea class="campo__input campo__input--texto" name="message" rows="2" data-min="10" data-vazio="Conte um pouco do que você precisa." data-ruim="Conte um pouco mais (pelo menos 10 letras)." placeholder="Preciso de uma landing page para…"></textarea>
+      <span class="campo__linha" aria-hidden="true"></span>
+      <span class="campo__erro" aria-live="polite"></span>
+    </label>
+
+    <div class="linha-form__acoes">
+      <button class="botao" type="submit"><span class="rola" data-texto="Enviar mensagem">Enviar mensagem</span></button>
+      <a class="link" data-whatsapp href="https://wa.me/5577999106357" target="_blank" rel="noopener noreferrer">Prefere o WhatsApp?</a>
+      <p class="contato__falha" data-falha-envio role="alert"></p>
+    </div>
+
+    <p class="linha-form__ok" role="status"><span class="ponto" aria-hidden="true"></span><span>Mensagem enviada. Respondo em breve para <b data-email-ok></b>.</span></p>
+  </form>
+</section>

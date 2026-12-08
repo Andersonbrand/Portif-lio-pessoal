@@ -1,0 +1,195 @@
+/* 1. hero "Portfólio": a palavra gigante atrás, a foto grande na frente dela, o texto na frente de tudo.
+   As medidas (palavra, esfera, foto) vêm de layout.js como variáveis no .hero. */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow-x: clip;
+  --palavra-tam: 24vw;
+  --palavra-topo: 13vh;
+  --base: 46vh;
+  --foto-topo: 20vh;
+  --foto-h: 80vh;
+  --foto-w: 50vh;
+  --img-h: 80vh;
+  --img-x: 0px;
+  --img-y: 0px;
+  --m-ini: 84%;
+  --m-fim: 100%;
+  --saida: 0;
+  --acoes-topo: 88vh;
+  --px: 0;
+  --py: 0;
+  --rolagem: 0;
+}
+
+/* ---------- a palavra ---------- */
+.hero__palavra {
+  position: absolute;
+  left: 50%;
+  /* folga em cima: o acento do ó não pode ser cortado pelo recorte do degradê */
+  padding-top: 0.22em;
+  top: var(--palavra-topo);
+  font-size: var(--palavra-tam);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  /* o fantasma com luz de cima: as letras têm volume, sem subir o contraste */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 34%, var(--fantasma)) 0%, color-mix(in srgb, var(--acento) 15%, var(--fantasma)) 48%, color-mix(in srgb, var(--fantasma) 60%, var(--preto)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transform: translate3d(calc(-50% + var(--px) * -18px), calc(var(--py) * -7px), 0);
+  opacity: 0;
+  filter: blur(22px);
+  transition: opacity 1.4s var(--ease-out) 0.1s, filter 1.8s var(--ease-out) 0.1s;
+}
+.is-carregado .hero__palavra { opacity: 1; filter: blur(0); }
+
+/* ---------- a cena: esfera + foto ---------- */
+.norte section > .hero__cena {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* na frente da palavra (0), atrás do texto (2) */
+  overflow: hidden;
+  pointer-events: none;
+  /* a foto sobe do pé da tela e se dissolvem nele: nenhum corte seco */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 97%);
+  mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 97%);
+}
+
+/* uma luz quente e suave atrás da figura (sem borda, sem forma): só dá volume ao fundo */
+.hero__cena::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: var(--foto-topo);
+  width: calc(var(--foto-h) * 1.1);
+  height: calc(var(--foto-h) * 0.9);
+  transform: translate3d(calc(-50% + var(--px) * -9px), 0, 0);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--acento) 15%, transparent) 0, color-mix(in srgb, var(--acento) 5%, transparent) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out) 0.3s;
+}
+.is-carregado .hero__cena::before { opacity: 1; }
+
+.hero__retrato {
+  position: absolute;
+  left: 50%;
+  top: var(--foto-topo);
+  width: var(--foto-w);
+  height: var(--foto-h);
+  /* o brilho de contorno fica no pai: na <img>, a máscara cortaria a luz num retângulo */
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--acento-claro) 55%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--acento) 26%, transparent));
+  transform: translate3d(calc(-50% + var(--px) * 14px), calc(var(--py) * 7px + var(--rolagem) * 0.12px + 36px), 0);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out) 0.45s, transform 1.5s var(--ease-out) 0.45s;
+}
+.is-carregado .hero__retrato { opacity: 1; transform: translate3d(calc(-50% + var(--px) * 14px), calc(var(--py) * 7px + var(--rolagem) * 0.12px), 0); }
+.hero.is-parada .hero__retrato,
+.reduzido .hero__retrato { transition: opacity 1s var(--ease-out); }
+/* o PNG é posicionado para que só a figura (sem a margem transparente) ocupe a caixa do pai */
+.hero__foto {
+  position: absolute;
+  left: var(--img-x);
+  top: var(--img-y);
+  display: block;
+  height: var(--img-h);
+  width: auto;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* o PNG recortado termina em corte reto na cintura: dissolve na base */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 var(--m-ini), transparent var(--m-fim));
+  mask-image: linear-gradient(180deg, #000 0, #000 var(--m-ini), transparent var(--m-fim));
+  /* saída pela rolagem: desfoca e apaga */
+  filter: blur(calc(var(--saida) * 26px));
+  opacity: calc(1 - var(--saida) * 0.9);
+}
+/* entrada: a figura nasce desfocada e estourada de luz, e assenta nítida (a transição da hero) */
+.is-carregado .hero__foto { animation: foto-entra 2.4s var(--ease-out) 0.3s backwards; }
+@keyframes foto-entra {
+  from { filter: blur(38px) brightness(2.6) contrast(0.8); opacity: 0; transform: scale(1.06); }
+  45% { opacity: 1; }
+  to { filter: blur(0) brightness(1) contrast(1); opacity: 1; transform: none; }
+}
+
+/* ---------- texto ---------- */
+.hero__lead {
+  position: absolute;
+  left: var(--margem);
+  top: calc(var(--base) + clamp(34px, 6.4vh, 70px));
+  font-stretch: var(--lead-largura);
+  font-weight: 400;
+  font-size: clamp(21px, 1.98vw, 31px);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+}
+.hero__nota {
+  position: absolute;
+  right: var(--margem);
+  top: calc(var(--base) + clamp(34px, 6.4vh, 70px) + 1.05em);
+  text-align: right;
+  font-stretch: var(--lead-largura);
+  font-weight: 400;
+  font-size: clamp(17px, 1.66vw, 26px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--tinta-2);
+  --atraso: 180ms;
+}
+.hero__nota .linha { text-align: right; }
+.hero__lead .linha > span,
+.hero__nota .linha > span { transition-delay: calc(var(--i, 0) * 80ms + var(--atraso, 0ms) + 350ms); }
+/* as linhas do texto entram dos lados, desfocadas, e assentam */
+.hero__lead .linha > span { transform: translate3d(-0.5em, 0.9em, 0); filter: blur(12px); transition-property: transform, filter; transition-duration: 1.1s; transition-timing-function: var(--ease-out); }
+.hero__nota .linha > span { transform: translate3d(0.5em, 0.9em, 0); filter: blur(12px); transition-property: transform, filter; transition-duration: 1.1s; transition-timing-function: var(--ease-out); }
+.is-visivel .hero__lead .linha > span,
+.hero.is-visivel .hero__lead .linha > span,
+.hero.is-visivel .hero__nota .linha > span { transform: none; filter: blur(0); }
+
+.hero__acoes {
+  position: absolute;
+  left: 50%;
+  top: var(--acoes-topo);
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.hero__acoes > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease-out) 0.8s, transform 0.9s var(--ease-out) 0.8s, box-shadow var(--t-micro) var(--ease-snap);
+}
+.hero__acoes > * + * { transition-delay: 0.88s, 0.88s, 0s; }
+.is-carregado .hero__acoes > * { opacity: 1; transform: none; }
+.is-carregado .hero__acoes > .botao:active { transform: scale(0.97); }
+.is-carregado .hero__acoes > .botao-seta:active { transform: scale(0.94); }
+
+/* celular: o texto vem primeiro, a palavra fica logo acima da foto */
+@media (max-width: 760px) {
+  .hero { min-height: 640px; }
+  .hero__lead {
+    top: calc(var(--nav-h) + 34px);
+    font-size: clamp(25px, 7.4vw, 30px);
+    line-height: 1.12;
+  }
+  .hero__nota {
+    left: var(--margem);
+    right: auto;
+    top: var(--nota-topo, 240px);
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .hero__nota .linha { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__palavra, .hero__cena::before, .hero__retrato, .hero__acoes > * { transition: none; }
+  .hero__palavra { filter: none; }
+  .hero__lead .linha > span, .hero__nota .linha > span { filter: none; }
+  .is-carregado .hero__foto { animation: none; }
+  .hero__retrato { transform: translate3d(-50%, 0, 0); }
+}

@@ -1,33 +1,35 @@
-import React from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import HeroSection from './components/HeroSection';
-import ProjectsSection from './components/ProjectsSection';
-import SkillsSection from './components/SkillsSection';
-import AboutSection from './components/AboutSection';
-import ContactSection from './components/ContactSection';
-import TechMarquee from './components/TechMarquee';
-import ExperienceSection from './components/ExperienceSection';
-import ServicesSection from './components/ServicesSection';
-import PageLoader from '@/components/PageLoader';
-import ScrollProgress from '@/components/ScrollProgress';
+import type { Metadata } from 'next';
+import Secao from '@/norte/Secao';
+import NorteRuntime from '@/norte/NorteRuntime';
+import Projetos from '@/norte/Projetos';
+import Exemplos from '@/norte/Exemplos';
+
+export const metadata: Metadata = {
+  title: 'Anderson Brandão — Desenvolvedor Full-Stack',
+  description: 'Portfólio de Anderson Brandão, desenvolvedor Full-Stack em Guanambi-BA: landing pages, sistemas web e sites responsivos.',
+};
 
 export default function HomePage() {
-    return (
-        <main className="bg-background text-foreground overflow-x-hidden">
-            <PageLoader />
-            <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-[#020817]">Ir para o conteúdo</a>
-            <ScrollProgress />
-            <Header />
-            <HeroSection />
-            <TechMarquee />
-            <AboutSection />
-            <ExperienceSection />
-            <ProjectsSection />
-            <SkillsSection />
-            <ServicesSection />
-            <ContactSection />
-            <Footer />
-        </main>
-    );
+  return (
+    <div className="norte">
+      <style>{`html{background:#0e0d0c}body{margin:0}html:not(.assentou) *{transition:none!important}`}</style>
+      <a className="pular" href="#conteudo">Pular para o conteúdo</a>
+      <Secao nome="nav" />
+      <main id="conteudo">
+        <Secao nome="hero" />
+        <Secao nome="sobre" />
+        <Secao nome="numeros" />
+        <Secao nome="experiencia" />
+        <Projetos />
+        <Secao nome="stack" />
+        <Exemplos />
+        <Secao nome="contato" />
+        <Secao nome="fecho" />
+      </main>
+      <Secao nome="rodape" />
+      <div className="barra"><span className="barra__polegar" /></div>
+      <svg className="filtros" width="0" height="0" aria-hidden="true" focusable="false" />
+      <NorteRuntime />
+    </div>
+  );
 }

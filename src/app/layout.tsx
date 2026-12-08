@@ -7,15 +7,15 @@ export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
     viewportFit: 'cover',
-    themeColor: '#020817',
+    themeColor: '#161412',
 };
 
 export const metadata: Metadata = {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-    title: 'Anderson Brandão — Desenvolvedor Front-End',
-    description: 'Portfólio de Anderson Brandão, desenvolvedor Front-End especializado em HTML, CSS e JavaScript. Landingpages, sistemas web e sites responsivos.',
+    title: 'Anderson Brandão — Desenvolvedor Full-Stack',
+    description: 'Portfólio de Anderson Brandão, desenvolvedor Full-Stack com React, Node.js e Supabase. Landingpages, sistemas web e sites responsivos.',
     openGraph: {
-        title: 'Anderson Brandão — Desenvolvedor Front-End',
+        title: 'Anderson Brandão — Desenvolvedor Full-Stack',
         description: 'Landingpages, sistemas web e sites responsivos com HTML, CSS, JavaScript, React e Supabase.',
         locale: 'pt_BR',
         type: 'website',
@@ -24,10 +24,11 @@ export const metadata: Metadata = {
     authors: [{ name: 'Anderson Brandão' }],
     icons: {
         icon: [
-            { url: '/favicon.ico', sizes: 'any' }
+            { url: '/favicon.svg?v=2', type: 'image/svg+xml' },
+            { url: '/favicon.ico?v=2', sizes: 'any' }
         ],
         apple: [
-            { url: '/apple-touch-icon.png' }
+            { url: '/apple-touch-icon.png?v=2' }
         ],
     },
 };
