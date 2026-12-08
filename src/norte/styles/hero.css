@@ -42,10 +42,19 @@
   color: transparent;
   transform: translate3d(calc(-50% + var(--px) * -18px), calc(var(--py) * -7px), 0);
   opacity: 0;
-  filter: blur(22px);
-  transition: opacity 1.4s var(--ease-out) 0.1s, filter 1.8s var(--ease-out) 0.1s;
 }
-.is-carregado .hero__palavra { opacity: 1; filter: blur(0); }
+/* a palavra tem a mesma transição da foto: nasce desfocada e estourada de luz, assenta nítida;
+   ao rolar, se desfoca e se apaga aos poucos (--saida). Sem transition: segue a rolagem sem atraso. */
+.is-carregado .hero__palavra {
+  opacity: calc(1 - var(--saida) * 0.92);
+  filter: blur(calc(var(--saida) * 26px));
+  animation: palavra-entra 2.4s var(--ease-out) 0.1s backwards;
+}
+@keyframes palavra-entra {
+  from { filter: blur(40px) brightness(2.4) contrast(0.8); opacity: 0; translate: 0 0.05em; }
+  45% { opacity: 1; }
+  to { filter: blur(0) brightness(1) contrast(1); opacity: 1; translate: 0 0; }
+}
 
 /* ---------- a cena: esfera + foto ---------- */
 .norte section > .hero__cena {
@@ -82,13 +91,17 @@
   height: var(--foto-h);
   /* o brilho de contorno fica no pai: na <img>, a máscara cortaria a luz num retângulo */
   filter: drop-shadow(0 0 1px color-mix(in srgb, var(--acento-claro) 55%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--acento) 26%, transparent));
-  transform: translate3d(calc(-50% + var(--px) * 14px), calc(var(--py) * 7px + var(--rolagem) * 0.12px + 36px), 0);
+  transform: translate3d(calc(-50% + var(--px) * 14px), calc(var(--py) * 7px + var(--rolagem) * 0.12px), 0);
   opacity: 0;
-  transition: opacity 1.2s var(--ease-out) 0.45s, transform 1.5s var(--ease-out) 0.45s;
 }
-.is-carregado .hero__retrato { opacity: 1; transform: translate3d(calc(-50% + var(--px) * 14px), calc(var(--py) * 7px + var(--rolagem) * 0.12px), 0); }
-.hero.is-parada .hero__retrato,
-.reduzido .hero__retrato { transition: opacity 1s var(--ease-out); }
+/* sem transition no transform: ele acompanha a rolagem e o mouse quadro a quadro, então ao voltar ao topo a foto
+   já está no lugar. A entrada é uma animação só de opacidade/translate (propriedades próprias, não brigam com o transform). */
+.is-carregado .hero__retrato {
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--px) * 14px), calc(var(--py) * 7px + var(--rolagem) * 0.12px), 0);
+  animation: retrato-entra 1.6s var(--ease-out) 0.3s backwards;
+}
+@keyframes retrato-entra { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
 /* o PNG é posicionado para que só a figura (sem a margem transparente) ocupe a caixa do pai */
 .hero__foto {
   position: absolute;
@@ -152,7 +165,8 @@
 .hero__acoes {
   position: absolute;
   left: 50%;
-  top: var(--acoes-topo);
+  /* preso ao pé do hero (e não a uma medida em px): o botão nunca invade a seção seguinte */
+  bottom: clamp(52px, 8vh, 74px);
   display: flex;
   gap: 8px;
   transform: translateX(-50%);
@@ -170,6 +184,7 @@
 /* celular: o texto vem primeiro, a palavra fica logo acima da foto */
 @media (max-width: 760px) {
   .hero { min-height: 640px; }
+  .hero__acoes { bottom: 56px; }
   .hero__lead {
     top: calc(var(--nav-h) + 34px);
     font-size: clamp(25px, 7.4vw, 30px);
@@ -188,8 +203,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__palavra, .hero__cena::before, .hero__retrato, .hero__acoes > * { transition: none; }
-  .hero__palavra { filter: none; }
+  .is-carregado .hero__palavra { animation: none; filter: none; opacity: 1; }
   .hero__lead .linha > span, .hero__nota .linha > span { filter: none; }
   .is-carregado .hero__foto { animation: none; }
-  .hero__retrato { transform: translate3d(-50%, 0, 0); }
+  .is-carregado .hero__retrato { animation: none; transform: translate3d(-50%, 0, 0); }
 }

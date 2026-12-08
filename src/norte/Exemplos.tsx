@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 
 interface Exemplo { imagem: string; alt: string }
 
@@ -14,17 +14,17 @@ const exemplos: Exemplo[] = [
   { imagem: '/assets/images/exemplos/otimizacao.jpg', alt: 'Otimização de sites' },
 ];
 
-/* cinco colunas, cada uma com as telas em outra ordem; sobem e descem em velocidades diferentes */
-const colunas = [0, 1, 2, 3, 4].map((c) => {
-  return exemplos.map((_, i) => exemplos[(i + c * 2) % exemplos.length]);
-});
+/* sete colunas, cada uma começa numa imagem diferente; todas descem no mesmo sentido */
+const colunas = [0, 1, 2, 3, 4, 5, 6].map((c) =>
+  exemplos.map((_, i) => exemplos[(i + c * 2 + Math.floor(c / 3)) % exemplos.length])
+);
 
 function Carta({ e, oculto }: { e: Exemplo; oculto?: boolean }) {
   return (
     <li className="mural__carta" aria-hidden={oculto ? true : undefined}>
       <div className="mural__tela">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={e.imagem} alt={oculto ? '' : e.alt} loading="lazy" draggable={false}
+        <img src={e.imagem} alt={oculto ? '' : e.alt} loading="eager" decoding="async" draggable={false}
           onError={(ev) => { (ev.currentTarget.parentElement as HTMLElement).classList.add('sem-img'); }} />
       </div>
     </li>
@@ -32,46 +32,6 @@ function Carta({ e, oculto }: { e: Exemplo; oculto?: boolean }) {
 }
 
 export default function Exemplos() {
-  const plano = useRef<HTMLDivElement>(null);
-  const palco = useRef<HTMLDivElement>(null);
-
-  // o mural inteiro se inclina um pouco conforme o mouse (só mouse; no toque fica parado)
-  useEffect(() => {
-    const el = plano.current;
-    const host = palco.current;
-    if (!el || !host) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let alvoX = 0, alvoY = 0, x = 0, y = 0, raf = 0, visivel = false;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = host.getBoundingClientRect();
-      alvoX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-      alvoY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-    };
-    const sai = () => { alvoX = alvoY = 0; };
-    const laco = () => {
-      x += (alvoX - x) * 0.06;
-      y += (alvoY - y) * 0.06;
-      el.style.setProperty('--mx', x.toFixed(3));
-      el.style.setProperty('--my', y.toFixed(3));
-      if (visivel) raf = requestAnimationFrame(laco);
-    };
-    const io = new IntersectionObserver(([en]) => {
-      visivel = en.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visivel) raf = requestAnimationFrame(laco);
-    });
-    io.observe(host);
-    host.addEventListener('pointermove', move, { passive: true });
-    host.addEventListener('pointerleave', sai);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      host.removeEventListener('pointermove', move);
-      host.removeEventListener('pointerleave', sai);
-    };
-  }, []);
-
   return (
     <section className="exemplos" id="exemplos" data-secao="exemplos">
       <div className="topo" data-revela>
@@ -82,10 +42,10 @@ export default function Exemplos() {
         </h2>
       </div>
 
-      <div className="mural" ref={palco}>
-        <div className="mural__plano" ref={plano}>
+      <div className="mural">
+        <div className="mural__plano">
           {colunas.map((col, c) => (
-            <ul key={c} className={`mural__coluna${c % 2 ? ' mural__coluna--sobe' : ''}`} style={{ '--c': c } as React.CSSProperties} aria-label={c === 0 ? 'Exemplos de aplicações desenvolvidas' : undefined} aria-hidden={c === 0 ? undefined : true}>
+            <ul key={c} className="mural__coluna" style={{ '--c': c } as React.CSSProperties} aria-label={c === 0 ? 'Exemplos de aplicações desenvolvidas' : undefined} aria-hidden={c === 0 ? undefined : true}>
               {col.map((e, i) => <Carta key={i} e={e} oculto={c !== 0} />)}
               {col.map((e, i) => <Carta key={'d' + i} e={e} oculto />)}
             </ul>
