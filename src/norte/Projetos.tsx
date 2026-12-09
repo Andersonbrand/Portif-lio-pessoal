@@ -124,7 +124,7 @@ export default function Projetos() {
   // carrossel 3D (cartas)
   const n = projetos.length;
   const [idx, setIdx] = useState(0);
-  const [auto, setAuto] = useState(false);
+  const [auto, setAuto] = useState(true);
   const arrasto = useRef<{ x: number; mexeu: boolean } | null>(null);
   const ir = useCallback((i: number) => setIdx(((i % n) + n) % n), [n]);
   const abrir = (p: Projeto) => {
@@ -138,9 +138,9 @@ export default function Projetos() {
   useEffect(() => {
     if (!auto || aberto) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setIdx((x) => (x + 1) % n), 4200);
+    const t = setInterval(() => setIdx((x) => (x + 1) % n), 3000);
     return () => clearInterval(t);
-  }, [auto, aberto, n]);
+  }, [auto, aberto, n, idx]);
   const atual = projetos[idx];
 
   return (
